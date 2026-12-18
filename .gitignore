@@ -1,26 +1,37 @@
 # ---------- Python ----------
 __pycache__/
-**/__pycache__
+**/__pycache__/
 *.py[cod]
 *.egg-info/
-server/venv/
 .venv/
+venv/
+server/venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # ---------- Node ----------
 node_modules/
 client/dist/
+.vite/
 
-# ---------- Builds / caches ----------
+# ---------- Environment ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Builds, logs and test output ----------
 *.tsbuildinfo
 *.log
+logs/
+coverage/
 
 # ---------- Runtime data ----------
 *.db
 *.sqlite3
-
-# ---------- Secrets ----------
-.env
-*.env.local
+uploads/
 
 # ---------- OS / editor ----------
 .DS_Store
