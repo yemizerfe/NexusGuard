@@ -1,6 +1,6 @@
 # NexusGuard
 
-![NexusGuard sign-in page](docs/screenshot.jpg)
+<p align="center"><img src="docs/screenshot.jpg" alt="NexusGuard sign-in page" /></p>
 
 Web security testing platform: run a scan against an authorised target, review findings, risk score, alerts and AI-assisted insights.
 
