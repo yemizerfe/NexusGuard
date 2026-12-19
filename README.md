@@ -42,7 +42,7 @@ Web security testing platform: run a scan against an authorised target, review f
 ```bash
 git clone https://github.com/yemizerfe/NexusGuard.git
 cd NexusGuard
-cp server/.env.example server/.env   # set SECRET_KEY; GOOGLE_API_KEY is optional
+# create server/.env and set SECRET_KEY (GOOGLE_API_KEY is optional)
 docker compose up --build
 ```
 
@@ -54,7 +54,7 @@ Requirements: Python 3.12+, Node.js 20+, PostgreSQL 16+ (or adapt `DATABASE_URL`
 
 ```bash
 cd server
-cp .env.example .env
+# create .env and set SECRET_KEY and DATABASE_URL
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
