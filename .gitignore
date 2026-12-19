@@ -20,7 +20,6 @@ client/dist/
 # ---------- Environment ----------
 .env
 .env.*
-!.env.example
 
 # ---------- Builds, logs and test output ----------
 *.tsbuildinfo
