@@ -1,5 +1,7 @@
 # NexusGuard
 
+![NexusGuard sign-in page](docs/screenshot.jpg)
+
 Web security testing platform: run a scan against an authorised target, review findings, risk score, alerts and AI-assisted insights.
 
 > **Authorised use only.** Scan only websites and systems that you own or have explicit written permission to test.
