@@ -72,6 +72,7 @@ app = FastAPI(
 # Additional origins can be configured in Render using
 # the FRONTEND_ORIGINS environment variable, separated by commas.
 default_origins = [
+    "https://nexus-guard-seven.vercel.app",
     "https://nexus-guard-1c4bgw6fw-yemizerfes-projects.vercel.app",
     "http://localhost:5173",
     "http://localhost:3000",
@@ -90,6 +91,9 @@ allowed_origins = list(dict.fromkeys(default_origins + extra_origins))
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    # Also allow every Vercel deployment of the frontend (production aliases
+    # and preview URLs), so new deployments are not blocked by CORS.
+    allow_origin_regex=r"https://nexus-guard-[a-z0-9-]+\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
