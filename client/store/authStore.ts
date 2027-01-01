@@ -95,9 +95,13 @@ export const useAuthStore = create<AuthState>()(
           }
 
           console.log('✅ Signup response:', data);
-          
+
+          // The API returns { access_token, user: {...} }. Fall back to the top
+          // level so older backend builds keep working.
+          const registered = data.user || data;
+
           // ✅ Check if user is admin (first user)
-          const isAdmin = data.is_superuser === true;
+          const isAdmin = (data.is_superuser ?? registered.is_superuser) === true;
           console.log('👑 Is Admin from signup:', isAdmin);
           
           // Auto-login after signup
@@ -122,9 +126,9 @@ export const useAuthStore = create<AuthState>()(
           
           // ✅ Create user with is_superuser from signup response
           const newUser = {
-            id: data.id,
-            email: data.email,
-            full_name: data.full_name,
+            id: registered.id ?? loginData.user?.id,
+            email: registered.email ?? email.trim(),
+            full_name: registered.full_name ?? fullName.trim(),
             is_superuser: isAdmin,
           };
           
